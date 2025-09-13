@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Order Events API
+  version: 1.0.0
+paths:
+  /api/orders:
+    post:
+      summary: Create order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '200':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+components:
+  schemas:
+    OrderItemDto:
+      type: object
+      required: [sku, qty]
+      properties:
+        sku:
+          type: string
+        qty:
+          type: integer
+          minimum: 1
+    CreateOrderRequest:
+      type: object
+      required: [customerId, items, currency, total]
+      properties:
+        customerId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemDto'
+        currency:
+          type: string
+          example: TRY
+        total:
+          type: number
+          format: double
+    OrderResponse:
+      type: object
+      properties:
+        orderId:
+          type: string
+        status:
+          type: string

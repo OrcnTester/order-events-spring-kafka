@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-events
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-events
+  template:
+    metadata:
+      labels:
+        app: order-events
+    spec:
+      containers:
+        - name: app
+          image: your-docker-user/order-events-spring-kafka:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: KAFKA_BOOTSTRAP_SERVERS
